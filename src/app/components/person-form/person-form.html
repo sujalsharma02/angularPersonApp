@@ -1,0 +1,49 @@
+<div class="container fade-in">
+    <header class="header">
+        <h1>{{ isEditMode ? 'Edit Person' : 'Create New Person' }}</h1>
+        <a routerLink="/people" class="btn btn-outline">&larr; Back to Directory</a>
+    </header>
+
+    <div *ngIf="error" class="error-banner">
+        {{ error }}
+    </div>
+
+    <div class="card form-card" *ngIf="!loading || isEditMode">
+        <form (ngSubmit)="onSubmit()" #personForm="ngForm" class="form">
+            <div class="form-group">
+                <label for="Name">Name</label>
+                <input type="text" id="Name" name="Name" [(ngModel)]="person.Name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="Age">Age</label>
+                <input type="number" id="Age" name="Age" [(ngModel)]="person.Age" required min="1" max="150"
+                    placeholder="30">
+            </div>
+
+            <div class="form-group">
+                <label for="Gender">Gender</label>
+                <select id="Gender" name="Gender" [(ngModel)]="person.Gender" required>
+                    <option value="" disabled [selected]="!person.Gender">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Mobile">Mobile Number</label>
+                <input type="tel" id="Mobile" name="Mobile number" [(ngModel)]="person['Mobile number']" required
+                    placeholder="+1 123-456-7890">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" [disabled]="!personForm.valid || loading">
+                {{ isEditMode ? 'Update Person' : 'Create Person' }}
+            </button>
+        </form>
+    </div>
+
+    <div *ngIf="loading && !isEditMode" class="loading-state card text-center">
+        <p>Processing...</p>
+    </div>
+</div>

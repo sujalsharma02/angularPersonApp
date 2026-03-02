@@ -1,0 +1,47 @@
+<div class="container fade-in">
+    <header class="header">
+        <h1>People Directory</h1>
+        <a routerLink="/people/new" class="btn btn-primary">+ Add New Person</a>
+    </header>
+
+    <div *ngIf="error" class="error-banner">
+        {{ error }}
+    </div>
+
+    <div class="card" *ngIf="!loading && !error">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Mobile Number</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let person of people">
+                    <td>{{ person.Name }}</td>
+                    <td>{{ person.Age }}</td>
+                    <td>
+                        <span class="badge" [ngClass]="person.Gender.toLowerCase()">
+                            {{ person.Gender }}
+                        </span>
+                    </td>
+                    <td>{{ person['Mobile number'] }}</td>
+                    <td class="actions">
+                        <a [routerLink]="['/people', person._id, 'edit']" class="btn btn-sm btn-outline">Edit</a>
+                        <a [routerLink]="['/people', person._id, 'delete']" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                <tr *ngIf="people.length === 0">
+                    <td colspan="5" class="empty-state">No people found. Add someone to get started!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="loading" class="loading-state card">
+        <p>Loading directory...</p>
+    </div>
+</div>
